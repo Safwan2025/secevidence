@@ -44,12 +44,12 @@ test('live intelligence displays API evidence and supports accessible filtering,
  await page.getByText('Generation evidence',{exact:true}).click()
  await expect(page.getByText('gen-fixture',{exact:true})).toBeVisible()
  await page.setViewportSize({width:390,height:844})
- // Resize can schedule one extra layout pass in Chromium. Wait for the responsive layout.
- await expect.poll(async()=>await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
- // Verify the mobile table remains internally scrollable rather than being clipped.
+ await page.reload()
+ await expect(page.getByText('Showing 2 of 2 loaded records')).toBeVisible()
+ const viewport=await page.evaluate(()=>({inner:innerWidth,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>document.documentElement.clientWidth+1&&getComputedStyle(e).display!=='none'&&!(e.closest('.table-scroll')&&e!==e.closest('.table-scroll'))}).slice(0,30).map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'',width:Math.round(e.getBoundingClientRect().width),right:Math.round(e.getBoundingClientRect().right)}))}))
+ expect(viewport.scroll,JSON.stringify(viewport)).toBeLessThanOrEqual(390)
  const table=page.locator('.intel-table')
  await expect(table).toBeVisible()
- expect(await table.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}))).toMatchObject({scroll:expect.any(Number),client:expect.any(Number)})
  expect(await table.evaluate(el=>el.scrollWidth>el.clientWidth)).toBeTruthy()
 
 })
