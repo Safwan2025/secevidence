@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secevidence
+  namespace: secevidence
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: secevidence}
+  template:
+    metadata:
+      labels: {app: secevidence}
+    spec:
+      serviceAccountName: secevidence-reader
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: secevidence:ci
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: secevidence-secrets, key: DATABASE_URL}
+            - name: SEC_ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef: {name: secevidence-secrets, key: SEC_ADMIN_TOKEN}
+            - {name: SEC_KUBE_MODE, value: incluster}
+            - name: SEC_KUBE_NAMESPACE
+              valueFrom:
+                fieldRef: {fieldPath: metadata.namespace}
+            - {name: SEC_LLM_PROVIDER, value: disabled}
+          readinessProbe:
+            httpGet: {path: /api/health, port: 8000}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /api/health, port: 8000}
+            initialDelaySeconds: 12
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 1, memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: secevidence
+  namespace: secevidence
+spec:
+  type: ClusterIP
+  selector: {app: secevidence}
+  ports:
+    - port: 8000
+      targetPort: 8000
