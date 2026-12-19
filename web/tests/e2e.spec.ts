@@ -50,6 +50,7 @@ test('live intelligence displays API evidence and supports accessible filtering,
  expect(viewport.scroll,JSON.stringify(viewport)).toBeLessThanOrEqual(390)
  const table=page.locator('.intel-table')
  await expect(table).toBeVisible()
- expect(await table.evaluate(el=>el.scrollWidth>el.clientWidth)).toBeTruthy()
+ expect(await table.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBeTruthy()
+ await expect(page.getByRole('button',{name:'Inspect CVE-2025-12345'})).toBeVisible()
 
 })
