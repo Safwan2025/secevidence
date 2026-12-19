@@ -7,6 +7,3 @@ node_modules/
 web/dist/
 playwright-report/
 .DS_Store
-data/
-.env.*
-!.env.example

@@ -18,12 +18,12 @@ The job describes a full-stack and AI-native role within the development of an A
 |---|---|---|
 | Analyst dashboards & review | Investigation dashboard, secure delivery, human decisions | v0.2 React/TypeScript workbench and local FastAPI |
 | Python/FastAPI APIs | Typed requests, documented endpoints | v0.1 |
-| Retrieval and AI integration | Deterministic reference baseline with linked policy IDs | v0.1; real LLM/vector RAG planned |
+| Retrieval and AI integration | Deterministic case baseline; separate live CISA KEV retrieval and source-validated GPT-4o mini briefing | v0.3 deployed; vector RAG not implemented |
 | CI agents and secure development | Synthetic config proposals and deterministic gate | v0.1; real isolated CI agent planned |
-| Human oversight & traceability | Approval checks, revision checks, hash chain | v0.1; auth/persistence planned |
+| Human oversight & traceability | Approval checks, revision checks, hash chain | v0.3 durable storage and private operator token; enterprise OIDC planned |
 | React/TypeScript | Responsive app, typed workspace adapter, optional guided tour, help, audit export | v0.2 implemented |
-| Real pipeline and cloud-native deployment | GitHub Actions workflow and multi-stage Dockerfile | Docker/K8s execution not established |
+| Real pipeline and cloud-native deployment | GitHub Actions, Docker, scoped Kubernetes connector and PostgreSQL PVC | v0.3 real disposable kind integration passed |
 | Observability and evals | Unit/API tests, browser test scenarios and audit trail | OTel and AI eval pipeline planned |
 
 ## Portfolio positioning
-Independent full-stack engineering case study under synthetic conditions. Do not claim that it is an actual Malomatia system, company experience, production SOC, AI agent product or certified security platform. Label every measured result with its dataset and execution conditions.
+Independent full-stack engineering case study with a synthetic investigation sandbox and a live public security-intelligence workflow. Do not claim that it is an actual Malomatia system, company experience, production SOC, AI agent product or certified security platform. Label every measured result with its dataset and execution conditions.

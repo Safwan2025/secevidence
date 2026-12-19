@@ -91,9 +91,9 @@ Tests cover evidence IDs, untrusted records, schema gates, stale revisions, inpu
 
 ## Honest scope and roadmap
 
-This is **not a production SOC, live LLM, real vulnerability scanner or automated remediation system**. The baseline intentionally uses deterministic retrieval and pre-authored configuration fixtures. Review records have no real execution authority; hash chains are neither signed nor immutable. The public browser investigation demo stores synthetic review decisions locally; the separate Live intelligence page uses the actual hosted backend. The original v0.2 investigation sandbox remains deterministic. v0.3 now adds a separate live public intelligence path, real optional model, durable storage and a namespace-scoped Kubernetes connector; production SOC integration, enterprise identity and operational remediation remain outside scope.
+This is **not a production SOC, real vulnerability scanner or automated remediation system**. The investigation sandbox itself does not use a live LLM; the separate Live intelligence workflow does. The baseline intentionally uses deterministic retrieval and pre-authored configuration fixtures. Review records have no real execution authority; hash chains are neither signed nor immutable. The public browser investigation demo stores synthetic review decisions locally; the separate Live intelligence page uses the actual hosted backend. The original v0.2 investigation sandbox remains deterministic. v0.3 now adds a separate live public intelligence path, real optional model, durable storage and a namespace-scoped Kubernetes connector; production SOC integration, enterprise identity and operational remediation remain outside scope.
 
-No affiliation with or reproduction of any employer's proprietary software. All evidence is fictional.
+No affiliation with or reproduction of any employer's proprietary software. Investigation and delivery evidence is fictional; public KEV intelligence is sourced from CISA.
 
 ## v0.3 — Real security intelligence, model inference, PostgreSQL and Kubernetes
 
@@ -104,6 +104,13 @@ No affiliation with or reproduction of any employer's proprietary software. All 
 - **Persistent database:** Neon PostgreSQL for cloud intelligence; operator workspace is private. Local SQLite provides durable fallback; Docker Compose uses actual PostgreSQL. Database transactions serialize workspace mutations and enforce stale-revision review gates. No ephemeral process-only cloud database.
 - **Kubernetes:** namespace-scoped read-only Pods/Events connector. The API returns aggregates only, with timestamps and truncation status. ServiceAccount RBAC prohibits Secrets, writes and other namespaces. Included StatefulSet/PVC, ClusterIP, app Deployment, health probes and ephemeral kind integration workflow. No public/external Cluster is automatically modified.
 - **Access:** local mode must bind to loopback/private trusted infrastructure. Set a random `SEC_ADMIN_TOKEN` for private deployments, then enter it into the local React application; cloud operator endpoints are disabled without an explicit configured token. Public intelligence endpoints never expose the operator database state.
+
+### Verified execution — 2026-12-19
+
+- [Public Live intelligence](https://safwan2025.github.io/secevidence/#live): CISA KEV version 2026.12.18, 1,861 published entries, retrieved and persisted in Neon PostgreSQL.
+- Actual AI Gateway generation: `openai/gpt-4o-mini`, 635 tokens, 2,721 ms, six validated source references. Generation ID `gen_01MA6VJB15W9T5B3GQ0210VCR0`. The output is stored and reused.
+- [Quality and Pages deployment](https://github.com/Safwan2025/secevidence/actions/runs/50473019723): successful.
+- [Kubernetes integration](https://github.com/Safwan2025/secevidence/actions/runs/50473019766): successful; real API, read-only RBAC, PostgreSQL PVC and restart persistence checked in a disposable private kind cluster. The public Vercel deployment does not attach to this cluster.
 
 ### Local setup (durable Postgres + React)
 
