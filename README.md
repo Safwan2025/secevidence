@@ -87,7 +87,7 @@ npm run test:e2e
 Tests cover evidence IDs, untrusted records, schema gates, stale revisions, input validation, isolated snapshots and tamper detection. Browser tests exercise onboarding, contextual help, decision recording, persistence, audit export, blocked approval and responsive layout.
 
 - [Architecture and threat boundaries](docs/ARCHITECTURE.md)
-- [Role alignment and public research](docs/ROLE_ALIGNMENT.md)
+- [Capability map](docs/CAPABILITY_MAP.md)
 
 ## Honest scope and roadmap
 
