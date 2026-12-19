@@ -13,4 +13,4 @@ export type Proposal={mode:string;before:Configuration;after:Configuration;check
 export type Finding=BaseItem&{repo:string;kind:string;before:Configuration;candidate:Configuration;description:string;proposal:Proposal|null}
 export type Audit={sequence:number;at:string;reference:string;action:string;detail:string;previous_hash:string;hash:string}
 export type Workspace={mode:string;cases:Case[];findings:Finding[];policies:Policy[];audit:Audit[];audit_valid:boolean}
-export type View='overview'|'investigations'|'delivery'|'policies'|'audit'|'help'
+export type View='overview'|'live'|'investigations'|'delivery'|'policies'|'audit'|'help'

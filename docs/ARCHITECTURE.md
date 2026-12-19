@@ -41,3 +41,11 @@ The platform never runs arbitrary commands, executes evidence instructions, chan
 | 0.5 Enterprise demo | Docker and Kubernetes deployment, observability, architecture ADRs, documented threat model, final live demo and International CV integration. |
 
 Do not silently conflate a deterministic fixture with a live model, a simulated finding with a real detection, or a proposed control with an implemented and validated one.
+
+## v0.3 live intelligence trust boundaries
+
+Public flow: CISA official JSON (official mirror fallback) → fixed schema and metadata allowlist → transactionally persisted catalog → six latest public records → fixed constrained LLM prompt → validated output with source IDs → persisted briefing. Failed fetch/model calls return explicit unavailable/stale states. No model or remote source can invoke an action. Cloud data is public only. A durable counter bounds lifetime inference attempts, while a project-specific nonrenewing budget provides a second cost control.
+
+Private flow: authenticated operator or loopback-only workbench → transactional state document → evidence review and revision validation. Kubernetes ServiceAccount may get/list Pods and Events only in the selected namespace; responses contain aggregate health counts (not names, manifests, env, secrets or raw event messages), and no private data can enter hosted inference. Postgres supports concurrent serialized review writes. The ledger remains unsigned and is not a certified forensic archive.
+
+Deployment: GitHub Pages serves the browser-local workflow and Live intelligence UI. Vercel serves the public FastAPI intelligence routes; Neon stores the public cache and generated records. The Kubernetes deployment uses a private ClusterIP, local PostgreSQL StatefulSet with PVC and restricted ServiceAccount. The GitHub kind workflow creates a short-lived real cluster for verification; it is not an always-on production cluster.

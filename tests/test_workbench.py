@@ -51,7 +51,11 @@ class WorkbenchTests(unittest.TestCase):
 
 class ApiTests(unittest.TestCase):
     def setUp(self):
-        main.workbench=Workbench()
+        import tempfile
+        from storage import Store
+        self.temp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        main._store=Store(url="",path=self.temp.name+"/workspace.sqlite3")
         self.client=TestClient(main.app)
     def test_workspace_and_health(self):
         self.assertTrue(self.client.get("/api/health").json()["ok"])
