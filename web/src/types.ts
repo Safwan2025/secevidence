@@ -1,0 +1,16 @@
+export type Severity='High'|'Medium'|'Low'
+export type Status='Open'|'Awaiting review'|'Gate blocked'|'Approved for human follow-up'|'Rejected'|'Escalated'
+export type Decision='approve'|'reject'|'escalate'
+export type Kind='case'|'finding'
+export type Policy={id:string;title:string;body:string;tags:string[]}
+export type EventRecord={id:string; time:string;detail:string}
+export type Review={decision:Decision;reason:string;role:string;at:string}
+export type BaseItem={id:string;title:string;severity:Severity;status:Status;revision:number;review?:Review}
+export type Analysis={mode:string;summary:string;recommendation:string;evidence_ids:string[];policy_ids:string[];guardrails:string[]}
+export type Case=BaseItem&{source:string;asset:string;received:string;tags:string[];events:EventRecord[];recommendation:string;analysis:Analysis|null}
+export type Configuration={permissions:string[];review_required:boolean}
+export type Proposal={mode:string;before:Configuration;after:Configuration;checks:{name:string;passed:boolean}[];gate_passed:boolean;policy_ids:string[]}
+export type Finding=BaseItem&{repo:string;kind:string;before:Configuration;candidate:Configuration;description:string;proposal:Proposal|null}
+export type Audit={sequence:number;at:string;reference:string;action:string;detail:string;previous_hash:string;hash:string}
+export type Workspace={mode:string;cases:Case[];findings:Finding[];policies:Policy[];audit:Audit[];audit_valid:boolean}
+export type View='overview'|'investigations'|'delivery'|'policies'|'audit'|'help'

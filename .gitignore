@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+test-results/
+node_modules/
+web/dist/
+playwright-report/
+.DS_Store
