@@ -28,3 +28,7 @@ dialog{padding:0;border:1px solid var(--border);color:var(--ink);background:var(
  .main-shell:has(.intel-hero) .section-title{min-width:0}
  .main-shell:has(.intel-hero) main{width:100%;min-width:0}
 }
+@media(max-width:850px){
+ /* The app never grows its viewport to the table's intrinsic width. The table retains its own scrollbar. */
+ .app-shell:has(.intel-hero){max-width:100%;overflow-x:clip}
+}
