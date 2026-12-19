@@ -44,5 +44,6 @@ test('live intelligence displays API evidence and supports accessible filtering,
  await page.getByText('Generation evidence',{exact:true}).click()
  await expect(page.getByText('gen-fixture',{exact:true})).toBeVisible()
  await page.setViewportSize({width:390,height:844})
- expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+ const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('main *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+1&&getComputedStyle(e).position!=='fixed'&&!(e.closest('.table-scroll')&&e!==e.closest('.table-scroll'))}).slice(0,20).map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'',width:Math.round(e.getBoundingClientRect().width),right:Math.round(e.getBoundingClientRect().right)}))}))
+ expect(overflow.width,JSON.stringify(overflow.offenders)).toBeLessThanOrEqual(390)
 })
